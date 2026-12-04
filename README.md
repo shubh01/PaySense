@@ -37,13 +37,6 @@ I've been working in Java for 11+ years and wanted to get hands-on with LLMs in 
 
 You'll need JDK 21 and Maven. No API key is required, as we will be using local LLMs
 
-```bash
-git clone https://github.com/<your-username>/paysense.git
-cd paysense
-export OPENAI_API_KEY=your-key   # TODO: change to your provider
-./mvnw spring-boot:run
-```
-
 Upload/Injest your documents via "/processFile" endpoint using postman.
 
 ## Trying it out
@@ -53,8 +46,6 @@ curl -X POST http://localhost:8080/ragChat \
   -H "Content-Type: application/json" \
   -d '{"question": "What is the fee for late payment?"}'
 ```
-
-<!-- TODO: replace with your real endpoint and paste an actual response -->
 
 ## Choices I made
 
