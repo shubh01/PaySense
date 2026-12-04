@@ -41,11 +41,13 @@ Upload/Injest your documents via "/processFile" endpoint using postman.
 
 ## Trying it out
 
-```bash
-curl -X POST http://localhost:8080/ragChat \
-  -H "Content-Type: application/json" \
-  -d '{"question": "What is the fee for late payment?"}'
-```
+http://localhost:8081/processFile
+
+http://localhost:8081/ragChat
+{
+    "query":"What specific regulatory approval is required for an entity from Pakistan to open a Project Office Account?",
+    "fileCategory":"CURRENT_ACCOUNT"
+}
 
 ## Choices I made
 
