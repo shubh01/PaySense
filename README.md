@@ -27,15 +27,15 @@ I've been working in Java for 11+ years and wanted to get hands-on with LLMs in 
 
 ## Tech stack
 
-- Java <!-- TODO: version -->, Spring Boot, Spring AI
-- LLM: <!-- TODO -->
-- Embeddings: <!-- TODO -->
-- Vector store: <!-- TODO -->
-- Build: <!-- TODO: Maven / Gradle -->
+- Java 21, Spring Boot, Spring AI
+- LLM: mistral:7b & qwen3.5:4b
+- Embeddings: nomic-embed-text
+- Vector store: Qdrant
+- Build: Maven
 
 ## Running it locally
 
-You'll need JDK <!-- TODO: version -->, Maven and an API key for <!-- TODO: provider -->.
+You'll need JDK 21 and Maven. No API key is required, as we will be using local LLMs
 
 ```bash
 git clone https://github.com/<your-username>/paysense.git
@@ -44,12 +44,12 @@ export OPENAI_API_KEY=your-key   # TODO: change to your provider
 ./mvnw spring-boot:run
 ```
 
-Put your documents in `<!-- TODO: path -->`. They get ingested <!-- TODO: on startup / through an endpoint -->.
+Upload/Injest your documents via "/processFile" endpoint using postman.
 
 ## Trying it out
 
 ```bash
-curl -X POST http://localhost:8080/api/ask \
+curl -X POST http://localhost:8080/ragChat \
   -H "Content-Type: application/json" \
   -d '{"question": "What is the fee for late payment?"}'
 ```
@@ -58,8 +58,8 @@ curl -X POST http://localhost:8080/api/ask \
 
 ## Choices I made
 
-- **Chunking:** <!-- TODO: size, overlap and why -->
-- **Top-k / similarity threshold:** <!-- TODO: values and why -->
+- **Chunking:** Parent-child chunking with 3000 and 400 token size
+- **Top-k / similarity threshold:** 4/0.60
 - **Prompt:** told the model to answer only from the context and say so when it can't find the answer
 - **RAG instead of fine-tuning:** documents change, I wanted citations and I didn't want to retrain anything
 
@@ -77,3 +77,4 @@ curl -X POST http://localhost:8080/api/ask \
 - Chat memory for follow-up questions
 - A simple UI
 - Docker setup
+- Document injestion with image and table
