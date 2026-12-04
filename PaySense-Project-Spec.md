@@ -91,24 +91,10 @@ It's built on **Spring AI + Azure OpenAI + pgvector**, deliberately chosen to si
 
 ---
 
-## 4. Suggested Demo Scenarios (for IJP presentation)
+## 4. Demo Scenarios
 1. "What are all the fees on this credit card?" → structured JSON output (fee name, amount, condition).
 2. "Can I foreclose my personal loan early, and does it cost extra?" → cited free-text answer.
 3. Follow-up: "What if I foreclose after 12 months instead of 6?" → tests multi-turn memory.
 4. A query that spans two documents (e.g., credit card late fee + loan penal interest comparison) → tests routing/retrieval quality.
 5. "Calculate my EMI for a ₹5,00,000 loan at 10% for 3 years" → tests the tool-calling stretch goal.
 
----
-
-## 5. Fit With Your 12-Week Plan
-- **Weeks 1–8:** ingestion pipeline, core query pipeline, routing logic, structured outputs.
-- **Weeks 9–12:** hardening (error handling, idempotent ingestion, config externalization), OpenShift/Kubernetes deployment, documentation, and packaging this into the IJP writeup (problem → architecture → demo → metrics).
-
----
-
-## 6. What Makes This IJP-Ready (not just a tutorial project)
-- Universally relatable domain (everyone understands credit card fees and EMIs) — easy for any panel, technical or not, to follow the demo without banking background.
-- Grounded in real, if simplified, financial documents — still shows domain judgment, just without requiring the audience to know SWIFT/FATF jargon.
-- Multi-agent-style query routing, not flat RAG — shows you're past the "hello world RAG" stage.
-- Structured output to Java records — shows enterprise integration thinking, not just chatbot output.
-- Built on Spring AI inside your existing Spring Boot/K8s/OpenShift context — directly transferable to UBS production systems, which is the strongest argument for a Staff/Senior-level UK transfer.
